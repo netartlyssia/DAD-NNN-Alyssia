@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/jeu_mouches.gd" id="1_jeu"]
+[ext_resource type="Script" path="res://scripts/fond.gd" id="2_fond"]
+[ext_resource type="Script" path="res://scripts/perso.gd" id="3_perso"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_sol"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_perso"]
+radius = 26.0
+height = 70.0
+
+[node name="JeuMouches" type="Node2D"]
+script = ExtResource("1_jeu")
+
+[node name="Fond" type="Node2D" parent="."]
+script = ExtResource("2_fond")
+
+[node name="Sol" type="StaticBody2D" parent="."]
+position = Vector2(0, 560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sol"]
+shape = SubResource("WorldBoundaryShape2D_sol")
+
+[node name="Mouches" type="Node2D" parent="."]
+
+[node name="Perso" type="CharacterBody2D" parent="." groups=["joueur"]]
+position = Vector2(576, 524)
+script = ExtResource("3_perso")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Perso"]
+shape = SubResource("CapsuleShape2D_perso")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Score" type="Label" parent="Interface"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 700.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.15, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Mouches : 0 / 10"
+
+[node name="Message" type="Label" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.1, 0.2, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+text = "GAGNÉ !"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mouche.gd" id="1_mouche"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mouche"]
+radius = 12.0
+
+[node name="Mouche" type="Area2D"]
+script = ExtResource("1_mouche")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mouche")
