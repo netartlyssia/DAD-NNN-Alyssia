@@ -1,0 +1,199 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/perso_insecte.gd" id="1_lxw3t"]
+[ext_resource type="Texture2D" path="res://assets/images/personnage/perso_tpose_transparent.png" id="2_hag58"]
+[ext_resource type="Script" path="res://scripts/visage_mutant.gd" id="3_jg2sq"]
+
+[node name="PersoInsecte" type="Node2D" unique_id=756009796]
+script = ExtResource("1_lxw3t")
+
+[node name="Rig" type="Node2D" parent="." unique_id=531591571]
+texture_filter = 4
+scale = Vector2(0.14, 0.14)
+
+[node name="Skeleton2D" type="Skeleton2D" parent="Rig" unique_id=1410699152]
+
+[node name="Hanches" type="Bone2D" parent="Rig/Skeleton2D" unique_id=1307853910]
+position = Vector2(0, -1690)
+rotation = -1.5707964
+rest = Transform2D(-4.371139e-08, -1, 1, -4.371139e-08, 0, -1690)
+auto_calculate_length_and_angle = false
+length = 150.0
+bone_angle = 0.0
+
+[node name="Torse" type="Bone2D" parent="Rig/Skeleton2D/Hanches" unique_id=863025764]
+rotation = -0.0028845072
+rest = Transform2D(0.9999958, -0.0028845032, 0.0028845032, 0.9999958, 0, 0)
+auto_calculate_length_and_angle = false
+length = 1040.0043
+bone_angle = 0.0
+
+[node name="Tete" type="Bone2D" parent="Rig/Skeleton2D/Hanches/Torse" unique_id=1664645200]
+position = Vector2(1040.01, -2.0000505)
+rotation = 0.0028845072
+rest = Transform2D(0.9999958, 0.0028845032, -0.0028845032, 0.9999958, 1040.01, -2.0000505)
+auto_calculate_length_and_angle = false
+length = 500.0
+bone_angle = 0.0
+
+[node name="DessinTete" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/Torse/Tete" unique_id=1176867132]
+z_index = 2
+position = Vector2(560, -1195)
+rotation = 1.5707964
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(975, 40, 1465, 40, 1465, 548, 1000, 548)
+uv = PackedVector2Array(975, 40, 1465, 40, 1465, 548, 1000, 548)
+
+[node name="Bouche" type="Marker2D" parent="Rig/Skeleton2D/Hanches/Torse/Tete" unique_id=1474847984]
+position = Vector2(90, 3.000004)
+
+[node name="VisageMutant" type="Node2D" parent="Rig/Skeleton2D/Hanches/Torse/Tete" unique_id=1594555600]
+z_index = 5
+position = Vector2(560, -1195)
+rotation = 1.5707964
+script = ExtResource("3_jg2sq")
+
+[node name="BrasG" type="Bone2D" parent="Rig/Skeleton2D/Hanches/Torse" unique_id=745875763]
+position = Vector2(988.32764, -112.14959)
+rotation = -1.5521827
+rest = Transform2D(0.018612579, -0.9998268, 0.9998268, 0.018612579, 988.32764, -112.14959)
+auto_calculate_length_and_angle = false
+length = 445.05505
+bone_angle = 0.0
+
+[node name="AvantBrasG" type="Bone2D" parent="Rig/Skeleton2D/Hanches/Torse/BrasG" unique_id=423320662]
+position = Vector2(445.05505, 0.00024414063)
+rotation = -0.087480605
+scale = Vector2(0.99999994, 0.99999994)
+rest = Transform2D(0.996176, -0.08736907, 0.08736907, 0.996176, 445.05505, 0.00024414063)
+auto_calculate_length_and_angle = false
+length = 641.651
+bone_angle = 0.0
+
+[node name="DessinAvantBrasG" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/Torse/BrasG/AvantBrasG" unique_id=1238407048]
+z_index = 3
+position = Vector2(594.98083, 649.32446)
+rotation = -3.0698411
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(690, 540, 300, 560, 0, 620, 0, 705, 300, 668, 690, 672)
+uv = PackedVector2Array(690, 540, 300, 560, 0, 620, 0, 705, 300, 668, 690, 672)
+
+[node name="Main" type="Marker2D" parent="Rig/Skeleton2D/Hanches/Torse/BrasG/AvantBrasG" unique_id=1207606433]
+position = Vector2(626.6179, -0.078125)
+
+[node name="DessinBrasG" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/Torse/BrasG" unique_id=602867898]
+z_index = 3
+position = Vector2(1094.4916, 594.85913)
+rotation = 3.1258636
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(1115, 522, 1000, 532, 630, 538, 630, 672, 1005, 702, 1095, 705)
+uv = PackedVector2Array(1115, 522, 1000, 532, 630, 538, 630, 672, 1005, 702, 1095, 705)
+
+[node name="BrasD" type="Bone2D" parent="Rig/Skeleton2D/Hanches/Torse" unique_id=329603092]
+position = Vector2(971.3616, 222.80287)
+rotation = 1.5546355
+scale = Vector2(0.99999994, 0.99999994)
+rest = Transform2D(0.01616006, 0.9998694, -0.9998694, 0.01616006, 971.3616, 222.80287)
+auto_calculate_length_and_angle = false
+length = 420.07617
+bone_angle = 0.0
+
+[node name="AvantBrasD" type="Bone2D" parent="Rig/Skeleton2D/Hanches/Torse/BrasD" unique_id=1087724421]
+position = Vector2(420.07614, 0)
+rotation = 0.0896349
+rest = Transform2D(0.9959855, 0.089514926, -0.089514926, 0.9959855, 420.07614, 0)
+auto_calculate_length_and_angle = false
+length = 595.483
+bone_angle = 0.0
+
+[node name="DessinAvantBrasD" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/Torse/BrasD/AvantBrasD" unique_id=526021447]
+z_index = 3
+position = Vector2(-1879.1467, -488.67896)
+rotation = -0.07058959
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(1800, 545, 2200, 590, 2480, 640, 2480, 690, 2200, 690, 1800, 705)
+uv = PackedVector2Array(1800, 545, 2200, 590, 2480, 640, 2480, 690, 2200, 690, 1800, 705)
+
+[node name="Main" type="Marker2D" parent="Rig/Skeleton2D/Hanches/Torse/BrasD/AvantBrasD" unique_id=74156766]
+position = Vector2(581.5178, 0.9873047)
+
+[node name="DessinBrasD" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/Torse/BrasD" unique_id=423942548]
+z_index = 3
+position = Vector2(-1407.7827, -654.92896)
+rotation = 0.019045316
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(1385, 515, 1870, 540, 1870, 705, 1470, 750, 1390, 735)
+uv = PackedVector2Array(1385, 515, 1870, 540, 1870, 705, 1470, 750, 1390, 735)
+
+[node name="DessinTorse" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/Torse" unique_id=58830809]
+z_index = 1
+position = Vector2(1603.4548, -1195.3798)
+rotation = 1.5736809
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(1000, 495, 1450, 495, 1455, 560, 1462, 720, 1470, 1300, 1462, 1560, 1250, 1650, 1200, 1615, 1150, 1650, 925, 1600, 950, 1300, 1012, 720, 1000, 560)
+uv = PackedVector2Array(1000, 495, 1450, 495, 1455, 560, 1462, 720, 1470, 1300, 1462, 1560, 1250, 1650, 1200, 1615, 1150, 1650, 925, 1600, 950, 1300, 1012, 720, 1000, 560)
+
+[node name="CuisseG" type="Bone2D" parent="Rig/Skeleton2D/Hanches" unique_id=531936236]
+position = Vector2(-10, -150)
+rotation = -3.0922499
+scale = Vector2(0.99999994, 0.99999994)
+rest = Transform2D(-0.9987829, -0.049322702, 0.049322702, -0.9987829, -10, -150)
+auto_calculate_length_and_angle = false
+length = 810.98706
+bone_angle = 0.0
+
+[node name="TibiaG" type="Bone2D" parent="Rig/Skeleton2D/Hanches/CuisseG" unique_id=1910430914]
+position = Vector2(810.98706, -3.0517578e-05)
+rotation = -0.010900146
+scale = Vector2(1.0000001, 1.0000001)
+rest = Transform2D(0.9999407, -0.010899931, 0.010899931, 0.9999407, 810.98706, -3.0517578e-05)
+auto_calculate_length_and_angle = false
+length = 780.5767
+bone_angle = 0.0
+
+[node name="DessinTibiaG" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/CuisseG/TibiaG" unique_id=753191106]
+position = Vector2(-2379.3948, 1102.2618)
+rotation = -1.6092389
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(925, 2415, 1105, 2415, 1030, 3320, 845, 3320)
+uv = PackedVector2Array(925, 2415, 1105, 2415, 1030, 3320, 845, 3320)
+
+[node name="DessinCuisseG" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/CuisseG" unique_id=1332107704]
+position = Vector2(-1556.2518, 1128.1316)
+rotation = -1.620139
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(915, 1555, 1180, 1555, 1135, 2475, 925, 2475)
+uv = PackedVector2Array(915, 1555, 1180, 1555, 1135, 2475, 925, 2475)
+
+[node name="CuisseD" type="Bone2D" parent="Rig/Skeleton2D/Hanches" unique_id=1686563059]
+position = Vector2(-10, 145)
+rotation = -3.1415925
+rest = Transform2D(-1, -8.742278e-08, 8.742278e-08, -1, -10, 145)
+auto_calculate_length_and_angle = false
+length = 810.0
+bone_angle = 0.0
+
+[node name="TibiaD" type="Bone2D" parent="Rig/Skeleton2D/Hanches/CuisseD" unique_id=27600477]
+position = Vector2(810, -4.5776367e-05)
+rotation = -0.012819886
+scale = Vector2(0.99999994, 0.99999994)
+rest = Transform2D(0.9999178, -0.012819535, 0.012819535, 0.9999178, 810, -4.5776367e-05)
+auto_calculate_length_and_angle = false
+length = 780.0641
+bone_angle = 0.0
+
+[node name="DessinTibiaD" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/CuisseD/TibiaD" unique_id=1161802960]
+position = Vector2(-2437.0435, 1313.8665)
+rotation = -1.5579765
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(1262, 2415, 1430, 2415, 1450, 3320, 1275, 3320)
+uv = PackedVector2Array(1262, 2415, 1430, 2415, 1450, 3320, 1275, 3320)
+
+[node name="DessinCuisseD" type="Polygon2D" parent="Rig/Skeleton2D/Hanches/CuisseD" unique_id=469406870]
+position = Vector2(-1610, 1345)
+rotation = -1.5707964
+texture = ExtResource("2_hag58")
+polygon = PackedVector2Array(1220, 1555, 1470, 1555, 1440, 2475, 1260, 2475)
+uv = PackedVector2Array(1220, 1555, 1470, 1555, 1440, 2475, 1260, 2475)
