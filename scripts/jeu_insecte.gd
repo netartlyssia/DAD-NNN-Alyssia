@@ -103,7 +103,29 @@ func _ajouter_insecte(zone: Rect2) -> void:
 	insectes.add_child(mouche)
 
 
+## Pendant un enregistrement vidéo (Movie Maker), Godot calcule les images aussi vite
+## qu'il peut : le jeu irait en accéléré pour la personne qui joue.
+## On attend donc un peu à chaque image pour rester à la vitesse réelle.
+var _horloge_film := 0
+
+
+func _rythme_film(delta: float) -> void:
+	if not OS.has_feature("movie"):
+		return
+	# En enregistrement, "delta" = durée exacte d'une image de la vidéo.
+	var duree_image := int(delta * 1000000.0)
+	var maintenant := Time.get_ticks_usec()
+	if _horloge_film == 0:
+		_horloge_film = maintenant
+	_horloge_film += duree_image
+	if _horloge_film > maintenant:
+		OS.delay_usec(_horloge_film - maintenant)
+	else:
+		_horloge_film = maintenant  # on a pris du retard : on repart d'ici
+
+
 func _process(delta: float) -> void:
+	_rythme_film(delta)
 	if fini:
 		if Input.is_action_just_pressed("ui_accept"):
 			get_tree().reload_current_scene()
