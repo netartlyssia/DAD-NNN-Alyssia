@@ -68,3 +68,90 @@ Ces livres utilisent un futur imaginaire et des animaux alternatifs pour expliqu
 Mardi 24 novembre 2026
 
 Aujourd’hui j’ai pu choisir le projet que je vais mener a bout parmi tout mes autres projets, et commencer à chercher des référence artistique qui pourrait m’aider dans mon travail.
+Mardi 24 novembre
+
+J’ai choisi l’idée qui m’inspirait et me plaisait le plus. Je vais partir sur le jeu des insectes. Faut que je trouve un nom, mais en premier temps il faut que je trouve des référence d’artistes qui me plaisent.
+
+Référence trouver
+C. M. Kosemen
+Chercheur, auteur, artiste et photographe sur les insectes et animaux, évolution spéculatives, peinture surréaliste et dans le paléo-art
+
+Jeu “Inside“ 
+Un jeu vidéo d’aventure, de plateforme et de réflexion sombre développé et édité par le studio danois Playdead. Gameplay et ambiance Mécaniques : Déplacements, sauts, interactions avec le décor, résolution d'énigmes environnementales et infiltration face à des menaces mortelles. Contrôle mental : Le joueur utilise des dispositifs permettant de diriger à distance des individus soumis pour franchir certains obstacles. Direction artistique et sonore : Esthétique minimaliste et lugubre, animations fluides et ambiance sonore immersive reposant sur les bruitages et le silence plutôt que sur des dialogues.
+
+- Alex Ries est un concepteur artistique de subnautica, il a un style de science-fiction avec évolution d’être vivant
+
+Wayne Barlowe
+Auteur, peintre, et concepteur artistique américain de science-fiction et fantastique. Son œuvre se concentre sur des paysages et des créatures ésotériques.
+
+Dougal Dixon
+Géologue, paléontologue, enseignant et auteur écossais, il a écrit une centaine de livres pour enfant.
+Ces livres utilisent un futur imaginaire et des animaux alternatifs pour expliquer divers processus naturels, notamment l’évolution, la sélection naturelle, la zoogéographie et le changement climatique.
+
+
+
+Mardi 24 novembre 2026
+
+Aujourd’hui j’ai pu choisir le projet que je vais mener a bout parmi tout mes autres projets, et commencer à chercher des référence artistique qui pourrait m’aider dans mon travail.
+Mardi 24 novembre
+
+J’ai choisi l’idée qui m’inspirait et me plaisait le plus. Je vais partir sur le jeu des insectes. Faut que je trouve un nom, mais en premier temps il faut que je trouve des référence d’artistes qui me plaisent.
+
+Référence trouver
+C. M. Kosemen
+Chercheur, auteur, artiste et photographe sur les insectes et animaux, évolution spéculatives, peinture surréaliste et dans le paléo-art
+
+Jeu “Inside“
+Un jeu vidéo d’aventure, de plateforme et de réflexion sombre développé et édité par le studio danois Playdead. Gameplay et ambiance Mécaniques : Déplacements, sauts, interactions avec le décor, résolution d'énigmes environnementales et infiltration face à des menaces mortelles. Contrôle mental : Le joueur utilise des dispositifs permettant de diriger à distance des individus soumis pour franchir certains obstacles. Direction artistique et sonore : Esthétique minimaliste et lugubre, animations fluides et ambiance sonore immersive reposant sur les bruitages et le silence plutôt que sur des dialogues.
+
+- Alex Ries est un concepteur artistique de subnautica, il a un style de science-fiction avec évolution d’être vivant
+
+Wayne Barlowe
+Auteur, peintre, et concepteur artistique américain de science-fiction et fantastique. Son œuvre se concentre sur des paysages et des créatures ésotériques.
+
+Dougal Dixon
+Géologue, paléontologue, enseignant et auteur écossais, il a écrit une centaine de livres pour enfant.
+Ces livres utilisent un futur imaginaire et des animaux alternatifs pour expliquer divers processus naturels, notamment l’évolution, la sélection naturelle, la zoogéographie et le changement climatique.
+
+- Junji Ito
+
+Lundi 30 novembre
+
+Aujourd’hui j’ai chercher un style en faisant des test, et j’ai trouver un style intéressant à exploiter pour le jeux. J’ai commencer Godot, et je mettrait un test en place demain. J’essaye de faire un fond, pour les pièces. Il me faut encore le personnage complet, les 4 pièces, le fond de musique, le type de transformation que je souhaite, insecte ou juste transformation un peu dérangeante ? J’avais commencer mes recherches sur la mouche bleu, à voir si je continue ou non.
+
+Disnovation article a vivre
+
+
+![croquis](assets\images/personnage/perso_tpose_fond_blanc.jpg)
+
+![croquis](assets\images/personnage/perso_dans_la_salle.jpg)
+
+![croquis](assets\images/personnage/portrait_etapes.jpg)
+
+![croquis](assets\images/personnage/portrait_noir_levres_irisees.jpg)
+
+![croquis](assets\images/personnage/portrait_peint.jpg)
+
+![croquis](assets\images/personnage/portrait_sombre.jpg)
+
+![croquis](assets\images/decors/salle_1_meuble.png)
+
+![croquis](assets\images/decors/salle_2_tunnel_sombre.jpg)
+
+![croquis](assets\images/decors/salle_3_tunnel_rouge.jpg)
+
+![croquis](assets\images/decors/salle_4_tunnel_pale.jpg)
+
+![croquis](assets\images/recherches/croquis_chambre.jpg)
+
+![croquis](assets\images/recherches/croquis_corps.jpg)
+
+![croquis](assets\images/recherches/croquis_mouche.jpg)
+
+![croquis](assets\images/recherches/croquis_perso_et_visages_insecte.jpg)
+
+![croquis](assets\images/recherches/croquis_visages.jpg)
+
+![croquis](assets\images/recherches/storyboard_concept.jpg)
+
+![croquis](assets/images/references/planche_references_visages.jpg)
