@@ -9,21 +9,28 @@ Tous les fichiers ont été renommés en minuscules, sans accents ni espaces
 |---|---|---|
 | `decors/` | `salle_1.jpg` … `salle_5.jpg` | `Salle1.jpg` … `Salle5.jpg` |
 | `persos/` | `perso_1.png` … `perso_5.png` | `1.png` … `5.png` |
-| `mouche/` | `mouche_1.png` (ailes levées), `mouche_2.png` (ailes baissées) | `Mouche1.png`, `Mouche2.png` |
+| `mouche/` | `mouche_1.png` (ailes levées), `mouche_2.png` (ailes baissées) — recadrées sur le dessin | `Mouche1.png`, `Mouche2.png` |
 | `menu_pause/` | `fond_pause.jpg` | `Pause.jpg` |
 | | `larve_1_recommencer.png` | `Larve1.png` |
-| | `larve_2_continuer.png` | `Larve2.png` |
+| | `larve_2_continuer.png` (*) | `Larve2.png` |
 | | `larve_3_en_savoir_plus.png` | `Larve3.png` |
 | | `larve_4_credits.png` | `Larve4.png` |
 | | `larve_5_bruits.png` | `Larve5.png` |
 
+(*) Les larves ont été recadrées sur leur dessin ; leur place dans les trous du ventre
+est notée dans `scripts/menu_pause.gd`. La larve 2 était dessinée au même endroit
+que la larve 1 : dans le jeu, elle est placée dans le trou du centre.
+
 ## Vidéos — `assets/videos/`
+
+Godot ne lit pas les .mp4 : le jeu utilise des copies au format **.ogv** (1280 x 720).
+Les .mp4 d'origine sont gardés dans `assets/videos/sources/`.
 
 | Fichier | Ancien nom |
 |---|---|
-| `transition_1.mp4` … `transition_4.mp4` | `_ 1.mp4` … `_ 4.mp4` |
-| `fin.mp4` | `Fin.mp4` |
-| `titre.mp4` (menu animé, 60 s en boucle, sans son) | `Titre.mp4` |
+| `transition_1.ogv` … `transition_4.ogv` | `_ 1.mp4` … `_ 4.mp4` |
+| `fin.ogv` (avec son) | `Fin.mp4` |
+| `titre.ogv` (menu animé, 60 s en boucle, sans son) | `Titre.mp4` |
 
 ## Sons — `assets/sons/`
 
@@ -55,6 +62,17 @@ Tous les fichiers ont été renommés en minuscules, sans accents ni espaces
 | | `cri_homme_puissant.mp3` | `Cri-homme-puissant` |
 | | `cri_horrifie.mp3` | `Cri-horrifié` |
 | | `gemissement_femme.mp3` | `Gémissement-femme` |
+
+## Où sont utilisés les sons
+- **Mouches** : `mouche_1`, `mouche_2`, `mouche_3` (un bourdonnement par mouche) ; `mouche_ecraser` (la main attrape une mouche).
+- **Avaler** : `ecraser`, `bruit_bouche_2`, `bruit_bouche_3` (au hasard, seulement le début).
+- **Ambiances** : salle 1 `respiration` + `mouche_fond` · salle 2 `bruit_angoissant_fond` · salle 3 `mouche_nuee_1` · salle 4 `bruit_blanc_croissant` + `bruit_bouche_1` · salle 5 `mouche_nuee_2` + `gemissement_femme`.
+- **Transformations** : 1 `craquement` + `cri_1` · 2 `os_1` + `cri_femme` · 3 `bruit_peau` + `douleur_bizarre` · 4 `os_2` + `cri_horrifie`.
+- **Écran titre** : `mouche_animation_fond`.
+- **Menu pause** : `ecraser` (clic sur une larve) ; larve 5 : `bruit_demoniaque`, `bruit_fort`, `son_expiration`, `son_angoissant`, `cri_homme_1`, `cri_homme_2`, `cri_homme_puissant` (au hasard).
+- **Pas encore utilisés** : `bruit_blanc_1`, `bruit_blanc_2`, `mouche_fort`, `mouche_4`.
+
+Pour changer un son : `scripts/jeu.gd` (salles, transitions, mouches), `scripts/titre.gd`, `scripts/menu_pause.gd`.
 
 ## Police — `assets/polices/barlow_condensed/`
 Barlow Condensed (Regular, Italic, Medium, SemiBold, Bold), pour les textes du menu pause.
