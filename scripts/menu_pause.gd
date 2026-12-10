@@ -63,6 +63,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif autorise:
 			ouvrir()
 		get_viewport().set_input_as_handled()
+	elif _racine.visible and event.is_action_pressed("ui_cancel"):
+		fermer()  # bouton B de la manette : on reprend la partie
+		get_viewport().set_input_as_handled()
 
 
 func ouvrir() -> void:
@@ -70,9 +73,14 @@ func ouvrir() -> void:
 	_survol.text = ""
 	_racine.visible = true
 	get_tree().paused = true
+	if Pointeur.manette:
+		_larves[1].grab_focus()  # à la manette, on commence sur "Continuer"
 
 
 func fermer() -> void:
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus:
+		focus.release_focus()
 	_racine.visible = false
 	get_tree().paused = false
 	_son_bizarre.stop()
@@ -116,6 +124,10 @@ func _construire() -> void:
 		bouton.pressed.connect(_cliquer.bind(i))
 		bouton.mouse_entered.connect(_survoler.bind(i, true))
 		bouton.mouse_exited.connect(_survoler.bind(i, false))
+		# À la manette : on passe d'une larve à l'autre (croix / stick gauche) et A clique.
+		bouton.focus_mode = Control.FOCUS_ALL
+		bouton.focus_entered.connect(_survoler.bind(i, true))
+		bouton.focus_exited.connect(_survoler.bind(i, false))
 		_racine.add_child(bouton)
 		_larves.append(bouton)
 
@@ -166,6 +178,10 @@ func _survoler(i: int, dedans: bool) -> void:
 
 
 func _cliquer(i: int) -> void:
+	if not Pointeur.manette:
+		_larves[i].release_focus()  # à la souris, la larve ne garde pas la sélection
+		if _larves[i].is_hovered():
+			_survoler(i, true)
 	_tortiller(_larves[i])
 	_son_larve.pitch_scale = randf_range(0.85, 1.15)
 	_son_larve.play()

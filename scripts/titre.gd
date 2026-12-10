@@ -4,7 +4,7 @@ extends Control
 const VIDEO := "res://assets/videos/titre.ogv"
 const MUSIQUE := "res://assets/sons/mouches/mouche_animation_fond.mp3"
 const SCENE_JEU := "res://scenes/jeu.tscn"
-const POLICE := preload("res://assets/polices/space_mono/SpaceMono-Bold.ttf")
+const POLICE := preload("res://assets/polices/space_mono/SpaceMono-Regular.ttf")
 
 var _video: VideoStreamPlayer
 var _musique: AudioStreamPlayer
@@ -33,11 +33,12 @@ func _ready() -> void:
 	_bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_bouton.add_theme_font_override("font", POLICE)
 	_bouton.add_theme_font_size_override("font_size", 60)
-	_bouton.add_theme_color_override("font_color", Color(0.82, 0.86, 0.84, 0.85))
-	_bouton.add_theme_color_override("font_hover_color", Color(1, 1, 1))
-	_bouton.add_theme_color_override("font_pressed_color", Color(0.6, 0.65, 0.62))
-	_bouton.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
-	_bouton.add_theme_constant_override("outline_size", 8)
+	# Texte noir, sans contour ; il s'éclaircit un peu au survol.
+	_bouton.add_theme_color_override("font_color", Color(0, 0, 0, 0.95))
+	_bouton.add_theme_color_override("font_hover_color", Color(0.22, 0.24, 0.23))
+	_bouton.add_theme_color_override("font_pressed_color", Color(0.35, 0.37, 0.36))
+	_bouton.add_theme_color_override("font_disabled_color", Color(0, 0, 0, 0.95))
+	_bouton.add_theme_constant_override("outline_size", 0)
 	_bouton.size = Vector2(320, 110)
 	_bouton.position = Vector2(960 - 160, 560)
 	_bouton.pressed.connect(_jouer)
@@ -63,7 +64,15 @@ func _ready() -> void:
 	anim.tween_property(_musique, "volume_db", -6.0, 1.5)
 
 
+## À la manette (A ou Start) ou au clavier (Entrée) : comme un clic sur "Jouer".
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("valider") and not _bouton.disabled:
+		_jouer()
+
+
 func _jouer() -> void:
+	if _bouton.disabled:
+		return  # déjà lancé (double clic, ou A + Start)
 	_bouton.disabled = true
 	var anim := create_tween().set_parallel()
 	anim.tween_property(_noir, "modulate:a", 1.0, 0.9)

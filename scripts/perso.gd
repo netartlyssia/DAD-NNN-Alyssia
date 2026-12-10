@@ -99,8 +99,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Clic gauche = "détente" : le bras se jette vers la souris en s'étirant.
-	if actif and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	# "Détente" (clic gauche, ou A / RB / RT à la manette) : le bras se jette vers le pointeur en s'étirant.
+	if actif and event.is_action_pressed("detente"):
 		_detente = 0.4
 
 
@@ -130,6 +130,16 @@ func porter_a_la_bouche() -> void:
 
 func occupe() -> bool:
 	return _vers_bouche
+
+
+## Le pointeur = la souris, ou le point déplacé au stick droit (voir scripts/pointeur.gd).
+## (On passe par /root/Pointeur plutôt que par son nom : l'outil generer_persos.gd
+##  relit ce script sans charger les autoloads.)
+func _pointeur() -> Vector2:
+	var p := get_node_or_null("/root/Pointeur")
+	if p:
+		return p.position_pointeur
+	return get_global_mouse_position()
 
 
 # ---------------------------------------------------------------- la marche
@@ -190,7 +200,7 @@ func _animer_corps(delta: float, t: float) -> void:
 # ---------------------------------------------------------------- les bras
 
 func _animer_bras(delta: float) -> void:
-	var souris := get_global_mouse_position()
+	var souris := _pointeur()
 	# Le bras actif est celui du côté de la souris (pas pendant qu'on mange).
 	if not _vers_bouche:
 		if souris.x > tete.global_position.x + 25.0:

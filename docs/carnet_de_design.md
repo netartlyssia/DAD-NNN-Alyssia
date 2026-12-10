@@ -42,6 +42,8 @@ Pas besoin que ce soit propre : c'est un carnet, pas un rapport.
 | 10/12/2026 | Sons : bourdonnement par mouche, ambiances de plus en plus oppressantes, os et cris pendant les transformations | L'ambiance repose sur le son |
 | 10/12/2026 | Police **Space Mono** sur tout le jeu, aucun HUD (ni compteur, ni aide à l'écran) | Rien ne doit casser l'immersion ; les commandes sont dans le menu pause |
 | 10/12/2026 | Les persos 1, 2 et 3 ouvrent grand la bouche en avalant (pas les 4 et 5) | Comme dans le premier prototype ; ensuite le visage est trop transformé |
+| 10/12/2026 | Bouton « Jouer » en noir, Space Mono fine (Regular) | Plus discret, se fond dans l'image du titre |
+| 10/12/2026 | Jouable à la manette : stick gauche / croix = marcher, stick droit = la main (petit point visible), A / RB / RT = détente, Start = pause, B = reprendre, croix + A dans le menu pause | Pouvoir présenter le jeu à l'examen avec une manette |
 
 ## Idées pour la suite (à discuter)
 - Placer les sons pas encore utilisés (voir `docs/ressources.md`).

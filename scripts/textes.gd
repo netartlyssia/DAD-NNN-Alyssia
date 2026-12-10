@@ -10,11 +10,17 @@ Tu incarnes une jeune fille enfermée dans un corps qui ressemble à un appartem
 Pour avancer, il faut manger des mouches.
 À chaque salle, ton corps change un peu plus, jusqu'à devenir ce que tu avales.
 
-Commandes
+Commandes — clavier et souris
 Q / D ou flèches : marcher
 Souris : la main
 Clic : détendre le bras
-Échap : pause"""
+Échap : pause
+
+Commandes — manette
+Stick gauche ou croix : marcher
+Stick droit : la main
+A, RB ou RT : détendre le bras
+Start : pause    B : reprendre"""
 
 const CREDITS := """CRÉDITS
 

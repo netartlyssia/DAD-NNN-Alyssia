@@ -91,6 +91,7 @@ var _effets: AudioStreamPlayer
 
 func _ready() -> void:
 	get_tree().paused = false
+	Pointeur.en_jeu = false
 	_construire()
 	_noir.modulate.a = 1.0
 	_charger_salle(0)
@@ -182,6 +183,7 @@ func _entrer() -> void:
 	await anim.finished
 	etat = Etat.JEU
 	_perso.actif = true
+	Pointeur.en_jeu = true
 	_menu.autorise = true
 
 
@@ -221,6 +223,7 @@ func _quand_bouchee() -> void:
 ## La salle est finie : fondu au noir, puis la vidéo de transition (ou la fin).
 func _sortir() -> void:
 	etat = Etat.SORTIE
+	Pointeur.en_jeu = false
 	_menu.autorise = false
 	_perso.actif = false
 	await get_tree().create_timer(0.7, false).timeout
@@ -270,6 +273,7 @@ func _passer_video(chemin: String, fondu_sortie: float) -> void:
 
 
 func _retour_titre() -> void:
+	Pointeur.en_jeu = false
 	get_tree().paused = false
 	get_tree().change_scene_to_file(SCENE_TITRE)
 

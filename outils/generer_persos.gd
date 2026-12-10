@@ -171,6 +171,13 @@ var globaux := {}  # pour chaque os : sa position/rotation dans l'espace du dess
 
 
 func _init() -> void:
+	# Sécurité : si le script du personnage ne se charge pas, on ne fabrique rien
+	# (sinon les pantins seraient enregistrés sans leur script, et le jeu serait cassé).
+	var script_perso: GDScript = load("res://scripts/perso.gd")
+	if script_perso == null or not script_perso.can_instantiate():
+		push_error("scripts/perso.gd ne se charge pas : corrige-le avant de relancer cet outil.")
+		quit(1)
+		return
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://scenes/persos"))
 	for numero in PERSOS:
 		_fabriquer(numero, PERSOS[numero])
