@@ -8,7 +8,6 @@ extends Node2D
 
 const Mouche := preload("res://scripts/mouche.gd")
 const MenuPause := preload("res://scripts/menu_pause.gd")
-const POLICE := preload("res://assets/polices/barlow_condensed/BarlowCondensed-Regular.ttf")
 
 ## Les salles, dans l'ordre. Chaque ligne = une salle.
 ##   fond      : l'image de fond
@@ -84,8 +83,6 @@ var _ambiances: Array[AudioStreamPlayer] = []
 
 var _fond: Sprite2D
 var _mouches: Node2D
-var _compteur: Label
-var _aide: Label
 var _video: VideoStreamPlayer
 var _noir: ColorRect
 var _menu: CanvasLayer
@@ -108,19 +105,6 @@ func _construire() -> void:
 	add_child(_fond)
 	_mouches = Node2D.new()
 	add_child(_mouches)
-
-	var interface := CanvasLayer.new()
-	interface.layer = 1
-	add_child(interface)
-	_compteur = _label(30, Color(0.85, 0.8, 0.76, 0.75))
-	_compteur.position = Vector2(40, 28)
-	interface.add_child(_compteur)
-	_aide = _label(28, Color(0.85, 0.8, 0.76, 0.8))
-	_aide.text = "Q / D : marcher      Souris : la main      Clic : détendre le bras      Échap : pause"
-	_aide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_aide.position = Vector2(0, 1010)
-	_aide.size = Vector2(1920, 50)
-	interface.add_child(_aide)
 
 	# La couche des vidéos et du noir, au-dessus de tout (sauf le menu pause).
 	var couche := CanvasLayer.new()
@@ -146,17 +130,6 @@ func _construire() -> void:
 
 	_effets = AudioStreamPlayer.new()
 	add_child(_effets)
-
-
-func _label(taille: int, couleur: Color) -> Label:
-	var l := Label.new()
-	l.add_theme_font_override("font", POLICE)
-	l.add_theme_font_size_override("font_size", taille)
-	l.add_theme_color_override("font_color", couleur)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
-	l.add_theme_constant_override("outline_size", 6)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return l
 
 
 # ---------------------------------------------------------------- les salles
@@ -199,9 +172,6 @@ func _charger_salle(numero: int) -> void:
 		mouche.bourdonnement = _boucle(SONS_MOUCHES[i % SONS_MOUCHES.size()])
 		_mouches.add_child(mouche)
 
-	_aide.visible = numero == 0
-	_mettre_a_jour_compteur()
-
 
 func _entrer() -> void:
 	etat = Etat.ENTREE
@@ -213,11 +183,6 @@ func _entrer() -> void:
 	etat = Etat.JEU
 	_perso.actif = true
 	_menu.autorise = true
-	if salle == 0:
-		# La ligne d'aide disparaît doucement après quelques secondes.
-		var aide := create_tween()
-		aide.tween_interval(8.0)
-		aide.tween_property(_aide, "modulate:a", 0.0, 2.0)
 
 
 func _process(delta: float) -> void:
@@ -249,7 +214,6 @@ func _quand_bouchee() -> void:
 	mangees += 1
 	_secousse = 1.0
 	_jouer_extrait(SONS_AVALER.pick_random(), 1.8)
-	_mettre_a_jour_compteur()
 	if mangees >= mouches_par_salle:
 		_sortir()
 
@@ -308,10 +272,6 @@ func _passer_video(chemin: String, fondu_sortie: float) -> void:
 func _retour_titre() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(SCENE_TITRE)
-
-
-func _mettre_a_jour_compteur() -> void:
-	_compteur.text = "Salle %d / %d      Mouches avalées : %d / %d" % [salle + 1, SALLES.size(), mangees, mouches_par_salle]
 
 
 # ---------------------------------------------------------------- les sons

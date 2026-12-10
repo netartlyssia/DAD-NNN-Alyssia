@@ -74,8 +74,8 @@ Les .mp4 d'origine sont gardés dans `assets/videos/sources/`.
 
 Pour changer un son : `scripts/jeu.gd` (salles, transitions, mouches), `scripts/titre.gd`, `scripts/menu_pause.gd`.
 
-## Police — `assets/polices/barlow_condensed/`
-Barlow Condensed (Regular, Italic, Medium, SemiBold, Bold), pour les textes du menu pause.
+## Police — `assets/polices/space_mono/`
+Space Mono (Regular, Bold, Italic, Bold Italic), de Google Fonts, pour tous les textes du jeu.
 Licence libre OFL : `licence_OFL.txt` doit rester à côté.
 
 ## Le journal de bord — `docs/journal/`

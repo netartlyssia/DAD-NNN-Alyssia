@@ -151,6 +151,10 @@ const PERSOS := {
 	},
 }
 
+## Les persos dont la bouche s'ouvre en avalant (scripts/bouche.gd), et où sont leurs lèvres.
+## (Pas les persos 4 et 5 : leur visage est trop transformé.)
+const BOUCHES_QUI_S_OUVRENT := {1: Vector2(1200, 465), 2: Vector2(1200, 465), 3: Vector2(1200, 465)}
+
 ## Ordre d'affichage : plus le nombre est grand, plus le morceau passe devant.
 ## (Toujours positif ou nul : un nombre négatif ferait passer le morceau derrière le décor.)
 const Z_AILES := 0
@@ -293,6 +297,15 @@ func _fabriquer(numero: int, c: Dictionary) -> void:
 	_repere(avant_g, "Main", bg["main"])
 	_repere(avant_d, "Main", bd["main"])
 	_repere(tete, "Bouche", t["bouche"])
+
+	if BOUCHES_QUI_S_OUVRENT.has(numero):
+		var bouche := Node2D.new()
+		bouche.name = "BoucheOuverte"
+		bouche.set_script(load("res://scripts/bouche.gd"))
+		bouche.set("centre", BOUCHES_QUI_S_OUVRENT[numero])
+		bouche.z_index = Z_TETE  # même niveau que la tête, mais dessinée après : par-dessus
+		bouche.transform = (globaux[tete] as Transform2D).affine_inverse() * Transform2D(0.0, -ORIGINE)
+		_ajouter(tete, bouche)
 
 	var scene := PackedScene.new()
 	scene.pack(racine)

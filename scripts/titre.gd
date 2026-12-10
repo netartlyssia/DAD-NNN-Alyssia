@@ -4,7 +4,7 @@ extends Control
 const VIDEO := "res://assets/videos/titre.ogv"
 const MUSIQUE := "res://assets/sons/mouches/mouche_animation_fond.mp3"
 const SCENE_JEU := "res://scenes/jeu.tscn"
-const POLICE := preload("res://assets/polices/barlow_condensed/BarlowCondensed-SemiBold.ttf")
+const POLICE := preload("res://assets/polices/space_mono/SpaceMono-Bold.ttf")
 
 var _video: VideoStreamPlayer
 var _musique: AudioStreamPlayer
@@ -32,7 +32,7 @@ func _ready() -> void:
 	_bouton.focus_mode = Control.FOCUS_NONE
 	_bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_bouton.add_theme_font_override("font", POLICE)
-	_bouton.add_theme_font_size_override("font_size", 72)
+	_bouton.add_theme_font_size_override("font_size", 60)
 	_bouton.add_theme_color_override("font_color", Color(0.82, 0.86, 0.84, 0.85))
 	_bouton.add_theme_color_override("font_hover_color", Color(1, 1, 1))
 	_bouton.add_theme_color_override("font_pressed_color", Color(0.6, 0.65, 0.62))

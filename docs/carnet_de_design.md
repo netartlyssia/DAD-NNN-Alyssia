@@ -40,6 +40,8 @@ Pas besoin que ce soit propre : c'est un carnet, pas un rapport.
 | 10/12/2026 | Écran titre animé (bouton Jouer), vidéo de fin puis retour au titre | Une boucle complète, comme un vrai jeu |
 | 10/12/2026 | Menu pause (Échap) : 5 larves dans les trous du ventre (recommencer, continuer, en savoir plus, crédits, bruits) | Le menu fait partie de l'univers dégoûtant du jeu |
 | 10/12/2026 | Sons : bourdonnement par mouche, ambiances de plus en plus oppressantes, os et cris pendant les transformations | L'ambiance repose sur le son |
+| 10/12/2026 | Police **Space Mono** sur tout le jeu, aucun HUD (ni compteur, ni aide à l'écran) | Rien ne doit casser l'immersion ; les commandes sont dans le menu pause |
+| 10/12/2026 | Les persos 1, 2 et 3 ouvrent grand la bouche en avalant (pas les 4 et 5) | Comme dans le premier prototype ; ensuite le visage est trop transformé |
 
 ## Idées pour la suite (à discuter)
 - Placer les sons pas encore utilisés (voir `docs/ressources.md`).

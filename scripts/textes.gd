@@ -25,4 +25,4 @@ Dessins, décors, animations : Alyssia
 Sons : (à compléter)
 
 Moteur : Godot 4.7
-Police : Barlow Condensed (licence SIL OFL)"""
+Police : Space Mono (licence SIL OFL)"""

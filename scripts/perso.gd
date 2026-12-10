@@ -8,7 +8,8 @@ extends Node2D
 ##   - la tête qui ballotte et qui a des tics,
 ##   - le bras qui suit la souris (calcul "IK", voir plus bas),
 ##   - l'autre bras qui pend mollement, comme un pantin,
-##   - les ailes qui frémissent (perso 5).
+##   - les ailes qui frémissent (perso 5),
+##   - la bouche qui s'ouvre en avalant (persos 1, 2 et 3).
 
 ## Émis quand la main arrive à la bouche : la mouche est avalée.
 signal bouchee
@@ -38,6 +39,8 @@ var actif := true
 @onready var torse: Bone2D = $Rig/Skeleton2D/Hanches/Torse
 @onready var tete: Bone2D = $Rig/Skeleton2D/Hanches/Torse/Tete
 @onready var bouche: Marker2D = $Rig/Skeleton2D/Hanches/Torse/Tete/Bouche
+## La bouche qui s'ouvre en avalant (seulement les persos 1, 2 et 3 : sinon, rien).
+@onready var bouche_ouverte: Node2D = get_node_or_null("Rig/Skeleton2D/Hanches/Torse/Tete/BoucheOuverte")
 
 var _bras := {}            # infos sur chaque bras ("G" = gauche, "D" = droite)
 var _jambes := []          # chaque jambe : cuisse, tibia, décalage du pas
@@ -226,6 +229,8 @@ func _animer_bras(delta: float) -> void:
 		var distance := main_active().global_position.distance_to(bouche.global_position)
 		if distance < 65.0 or _temps_bouche > 0.9:
 			_vers_bouche = false
+			if bouche_ouverte:
+				bouche_ouverte.ouverture = 1.0  # la bouche s'ouvre en grand
 			_tete_v += randf_range(-3.0, 3.0) - 2.0  # la tête part en arrière
 			bouchee.emit()
 

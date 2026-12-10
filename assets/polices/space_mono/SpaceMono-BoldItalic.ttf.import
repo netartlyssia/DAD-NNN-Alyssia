@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bu36uktm5lf8i"
-path="res://.godot/imported/BarlowCondensed-Italic.ttf-7d1e396f5091bfeb9b9d672b98af24e4.fontdata"
+uid="uid://dbq1nsji43i7m"
+path="res://.godot/imported/SpaceMono-BoldItalic.ttf-d154588e1c0bce660e855dc24f0c046c.fontdata"
 
 [deps]
 
-source_file="res://assets/polices/barlow_condensed/BarlowCondensed-Italic.ttf"
-dest_files=["res://.godot/imported/BarlowCondensed-Italic.ttf-7d1e396f5091bfeb9b9d672b98af24e4.fontdata"]
+source_file="res://assets/polices/space_mono/SpaceMono-BoldItalic.ttf"
+dest_files=["res://.godot/imported/SpaceMono-BoldItalic.ttf-d154588e1c0bce660e855dc24f0c046c.fontdata"]
 
 [params]
 

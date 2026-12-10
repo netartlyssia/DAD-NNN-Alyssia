@@ -35,8 +35,8 @@ const BRUITS_BIZARRES := [
 	"res://assets/sons/cris/cri_homme_puissant.mp3",
 ]
 
-const POLICE := preload("res://assets/polices/barlow_condensed/BarlowCondensed-Regular.ttf")
-const POLICE_TITRE := preload("res://assets/polices/barlow_condensed/BarlowCondensed-SemiBold.ttf")
+const POLICE := preload("res://assets/polices/space_mono/SpaceMono-Regular.ttf")
+const POLICE_TITRE := preload("res://assets/polices/space_mono/SpaceMono-Bold.ttf")
 
 ## Le jeu met ceci à faux pendant les fondus et les vidéos : pas de pause à ce moment-là.
 var autorise := true
@@ -120,17 +120,17 @@ func _construire() -> void:
 		_larves.append(bouton)
 
 	# À droite : le nom de la larve survolée, puis le texte.
-	_survol = _label(POLICE_TITRE, 40, Color(0.85, 0.8, 0.76, 0.85))
-	_survol.position = Vector2(1300, 170)
-	_survol.size = Vector2(560, 60)
+	_survol = _label(POLICE_TITRE, 30, Color(0.85, 0.8, 0.76, 0.85))
+	_survol.position = Vector2(1240, 170)
+	_survol.size = Vector2(640, 60)
 	_racine.add_child(_survol)
-	_texte = _label(POLICE, 30, Color(0.86, 0.82, 0.78))
-	_texte.position = Vector2(1300, 250)
-	_texte.size = Vector2(560, 760)
+	_texte = _label(POLICE, 21, Color(0.86, 0.82, 0.78))
+	_texte.position = Vector2(1240, 240)
+	_texte.size = Vector2(640, 800)
 	_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_racine.add_child(_texte)
 
-	var titre := _label(POLICE_TITRE, 34, Color(0.75, 0.7, 0.66, 0.7))
+	var titre := _label(POLICE_TITRE, 26, Color(0.75, 0.7, 0.66, 0.7))
 	titre.text = "PAUSE"
 	titre.position = Vector2(60, 50)
 	_racine.add_child(titre)
