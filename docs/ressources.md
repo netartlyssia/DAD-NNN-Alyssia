@@ -66,8 +66,8 @@ Les .mp4 d'origine sont gardés dans `assets/videos/sources/`.
 ## Où sont utilisés les sons
 - **Mouches** : `mouche_1`, `mouche_2`, `mouche_3` (un bourdonnement par mouche) ; `mouche_ecraser` (la main attrape une mouche).
 - **Avaler** : `ecraser`, `bruit_bouche_2`, `bruit_bouche_3` (au hasard, seulement le début).
-- **Ambiances** : salle 1 `respiration` + `mouche_fond` · salle 2 `bruit_angoissant_fond` · salle 3 `mouche_nuee_1` · salle 4 `bruit_blanc_croissant` + `bruit_bouche_1` · salle 5 `mouche_nuee_2` + `gemissement_femme`.
-- **Transformations** : 1 `craquement` + `cri_1` · 2 `os_1` + `cri_femme` · 3 `bruit_peau` + `douleur_bizarre` · 4 `os_2` + `cri_horrifie`.
+- **Ambiances** : salle 1 `respiration` + `mouche_fond` · salle 2 `bruit_angoissant_fond` · salle 3 `mouche_nuee_1` · salle 4 `bruit_blanc_croissant` + `bruit_bouche_1` · salle 5 `mouche_nuee_2` + `gemissement_femme` (très bas).
+- **Transformations** : 1 `craquement` + `cri_1` (plus bas et plus grave) · 2 `os_1` + `cri_femme` (plus bas et plus grave) · 3 `bruit_peau` + `douleur_bizarre` · 4 `os_2` + `cri_horrifie`.
 - **Écran titre** : `mouche_animation_fond`.
 - **Menu pause** : `ecraser` (clic sur une larve) ; larve 5 : `bruit_demoniaque`, `bruit_fort`, `son_expiration`, `son_angoissant`, `cri_homme_1`, `cri_homme_2`, `cri_homme_puissant` (au hasard).
 - **Pas encore utilisés** : `bruit_blanc_1`, `bruit_blanc_2`, `mouche_fort`, `mouche_4`.

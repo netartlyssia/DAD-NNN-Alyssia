@@ -14,6 +14,11 @@ const POLICE := preload("res://assets/polices/barlow_condensed/BarlowCondensed-R
 ##   fond      : l'image de fond
 ##   perso     : le personnage (pantin fabriqué par outils/generer_persos.gd)
 ##   ambiances : les sons de fond qui tournent en boucle pendant la salle
+##
+## Un son peut être écrit simplement ("res://…mp3"), ou avec des réglages :
+##   {"son": "res://…mp3", "volume": -20.0, "hauteur": 0.8}
+##   volume  : en décibels (0 = normal, -6 = deux fois moins fort, -20 = très bas)
+##   hauteur : 1.0 = normal, plus petit = plus grave (et un peu plus lent)
 const SALLES := [
 	{"fond": "res://assets/images/decors/salle_1.jpg", "perso": "res://scenes/persos/perso_1.tscn",
 		"ambiances": ["res://assets/sons/ambiances/respiration.mp3", "res://assets/sons/mouches/mouche_fond.mp3"]},
@@ -24,15 +29,15 @@ const SALLES := [
 	{"fond": "res://assets/images/decors/salle_4.jpg", "perso": "res://scenes/persos/perso_4.tscn",
 		"ambiances": ["res://assets/sons/ambiances/bruit_blanc_croissant.mp3", "res://assets/sons/corps/bruit_bouche_1.mp3"]},
 	{"fond": "res://assets/images/decors/salle_5.jpg", "perso": "res://scenes/persos/perso_5.tscn",
-		"ambiances": ["res://assets/sons/mouches/mouche_nuee_2.mp3", "res://assets/sons/cris/gemissement_femme.mp3"]},
+		"ambiances": ["res://assets/sons/mouches/mouche_nuee_2.mp3", {"son": "res://assets/sons/cris/gemissement_femme.mp3", "volume": -24.0}]},
 ]
 
 ## Entre deux salles : la vidéo (muette) et les sons de la transformation.
 const TRANSITIONS := [
 	{"video": "res://assets/videos/transition_1.ogv",
-		"sons": ["res://assets/sons/corps/craquement.mp3", "res://assets/sons/cris/cri_1.mp3"]},
+		"sons": ["res://assets/sons/corps/craquement.mp3", {"son": "res://assets/sons/cris/cri_1.mp3", "volume": -14.0, "hauteur": 0.8}]},
 	{"video": "res://assets/videos/transition_2.ogv",
-		"sons": ["res://assets/sons/corps/os_1.mp3", "res://assets/sons/cris/cri_femme.mp3"]},
+		"sons": ["res://assets/sons/corps/os_1.mp3", {"son": "res://assets/sons/cris/cri_femme.mp3", "volume": -14.0, "hauteur": 0.8}]},
 	{"video": "res://assets/videos/transition_3.ogv",
 		"sons": ["res://assets/sons/corps/bruit_peau.mp3", "res://assets/sons/corps/douleur_bizarre.mp3"]},
 	{"video": "res://assets/videos/transition_4.ogv",
@@ -259,8 +264,11 @@ func _sortir() -> void:
 	var derniere := salle + 1 >= SALLES.size()
 	var sons_transfo: Array[AudioStreamPlayer] = []
 	if not derniere:
-		for chemin in TRANSITIONS[salle]["sons"]:
-			sons_transfo.append(_jouer(chemin, -4.0))
+		for entree in TRANSITIONS[salle]["sons"]:
+			var r := _reglage(entree, -4.0)
+			var lecteur := _jouer(r["son"], r["volume"])
+			lecteur.pitch_scale = r["hauteur"]
+			sons_transfo.append(lecteur)
 	_couper_ambiances(duree_fondu)
 	var anim := create_tween()
 	anim.tween_property(_noir, "modulate:a", 1.0, duree_fondu)
@@ -316,14 +324,24 @@ func _boucle(chemin: String) -> AudioStream:
 	return flux
 
 
-func _lancer_ambiances(chemins: Array) -> void:
-	for chemin in chemins:
+## Lit un son de la liste : soit un simple chemin, soit {"son", "volume", "hauteur"}.
+func _reglage(entree, volume_par_defaut: float) -> Dictionary:
+	if entree is Dictionary:
+		return {"son": entree["son"], "volume": entree.get("volume", volume_par_defaut),
+			"hauteur": entree.get("hauteur", 1.0)}
+	return {"son": entree, "volume": volume_par_defaut, "hauteur": 1.0}
+
+
+func _lancer_ambiances(entrees: Array) -> void:
+	for entree in entrees:
+		var r := _reglage(entree, -10.0)
 		var lecteur := AudioStreamPlayer.new()
-		lecteur.stream = _boucle(chemin)
+		lecteur.stream = _boucle(r["son"])
+		lecteur.pitch_scale = r["hauteur"]
 		lecteur.volume_db = -80.0
 		add_child(lecteur)
 		lecteur.play()
-		lecteur.create_tween().tween_property(lecteur, "volume_db", -10.0, 2.0)
+		lecteur.create_tween().tween_property(lecteur, "volume_db", r["volume"], 2.0)
 		_ambiances.append(lecteur)
 
 
