@@ -45,4 +45,3 @@ Pas besoin que ce soit propre : c'est un carnet, pas un rapport.
 
 ## Idées pour la suite (à discuter)
 - Placer les sons pas encore utilisés (voir `docs/ressources.md`).
-- Compléter les crédits (origine des sons) dans `scripts/textes.gd`.

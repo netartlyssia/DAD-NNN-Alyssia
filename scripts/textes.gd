@@ -22,7 +22,7 @@ Un jeu d'Alyssia
 Nouvelles Narrations Numériques — 2026-2027
 
 Dessins, décors, animations : Alyssia
-Sons : (à compléter)
+Sons : banque de sons libres de droits
 
 Moteur : Godot 4.7
 Police : Space Mono (licence SIL OFL)"""
