@@ -3,11 +3,14 @@ extends Node2D
 ##
 ## LE DÉROULEMENT :
 ##   salle 1 → (3 mouches avalées) → fondu au noir → vidéo de transition 1 → fondu au noir
-##   → salle 2 → … → salle 5 → fondu au noir → vidéo de fin → fondu au noir → écran titre.
+##   → salle 2 → … → salle 5 → fondu au noir → vidéo de fin (la webcam s'allume) → noir
+##   → SCREAMER (le visage fixe le joueur 12 s, ses yeux le suivent) → fondu au noir → écran titre.
 ##   À chaque salle, un nouveau personnage : on se transforme petit à petit en mouche.
 
 const Mouche := preload("res://scripts/mouche.gd")
 const MenuPause := preload("res://scripts/menu_pause.gd")
+const Screamer := preload("res://scripts/screamer.gd")
+const SuiviCamera := preload("res://scripts/suivi_camera.gd")
 
 ## Les salles, dans l'ordre. Chaque ligne = une salle.
 ##   fond      : l'image de fond
@@ -94,7 +97,8 @@ func _ready() -> void:
 	Pointeur.en_jeu = false
 	_construire()
 	_noir.modulate.a = 1.0
-	_charger_salle(0)
+	# Pour tester la fin sans tout rejouer : lancer le jeu avec « -- --salle5 ».
+	_charger_salle(SALLES.size() - 1 if "--salle5" in OS.get_cmdline_user_args() else 0)
 	_entrer()
 
 
@@ -242,7 +246,18 @@ func _sortir() -> void:
 	await anim.finished
 
 	if derniere:
+		# La webcam s'allume pendant la vidéo de fin : elle sera prête pour le screamer.
+		var suivi := SuiviCamera.new()
+		add_child(suivi)
 		await _passer_video(VIDEO_FIN, 1.0)
+		await get_tree().create_timer(1.2, false).timeout  # un silence dans le noir…
+		var screamer := Screamer.new()
+		screamer.suivi = suivi
+		add_child(screamer)
+		Pointeur.cacher_souris = true
+		screamer.lancer()
+		await screamer.fini
+		suivi.arreter()
 		_retour_titre()
 		return
 
@@ -274,6 +289,7 @@ func _passer_video(chemin: String, fondu_sortie: float) -> void:
 
 func _retour_titre() -> void:
 	Pointeur.en_jeu = false
+	Pointeur.cacher_souris = false
 	get_tree().paused = false
 	get_tree().change_scene_to_file(SCENE_TITRE)
 

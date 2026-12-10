@@ -16,6 +16,7 @@ Tous les fichiers ont été renommés en minuscules, sans accents ni espaces
 | | `larve_3_en_savoir_plus.png` | `Larve3.png` |
 | | `larve_4_credits.png` | `Larve4.png` |
 | | `larve_5_bruits.png` | `Larve5.png` |
+| `screamer/` | `visage.png`, `blanc.png`, `pupille.png` | `Visage.png`, `Blanc.png`, `Pupille.png` (même taille, ils se superposent) |
 
 (*) Les larves ont été recadrées sur leur dessin ; leur place dans les trous du ventre
 est notée dans `scripts/menu_pause.gd`. La larve 2 était dessinée au même endroit
@@ -48,6 +49,7 @@ Les .mp4 d'origine sont gardés dans `assets/videos/sources/`.
 | | `bruit_demoniaque.mp3` | `Bruit-démoniaque` |
 | | `bruit_fort.mp3` | `Bruit-fort` |
 | | `respiration.mp3` | `Respiration` |
+| | `respiration_screamer.mp3` | `Respiration.screamer` |
 | | `son_angoissant.mp3` | `Song-angoissant2` |
 | | `son_expiration.mp3` | `Song-expiration` |
 | `corps/` | `bruit_bouche_1.mp3`, `_2`, `_3` | `Bruit-bouche`, `Bruit-bouche2`, `Bruit-bouche3` |
@@ -69,10 +71,11 @@ Les .mp4 d'origine sont gardés dans `assets/videos/sources/`.
 - **Ambiances** : salle 1 `respiration` + `mouche_fond` · salle 2 `bruit_angoissant_fond` · salle 3 `mouche_nuee_1` · salle 4 `bruit_blanc_croissant` + `bruit_bouche_1` · salle 5 `mouche_nuee_2` + `gemissement_femme` (très bas).
 - **Transformations** : 1 `craquement` + `cri_1` (plus bas et plus grave) · 2 `os_1` + `cri_femme` (plus bas et plus grave) · 3 `bruit_peau` + `douleur_bizarre` · 4 `os_2` + `cri_horrifie`.
 - **Écran titre** : `mouche_animation_fond`.
+- **Screamer (fin)** : `cri_homme_puissant` + `cri_horrifie` + `cri_1` (très forts, saturés, plus graves) puis `respiration_screamer` en boucle.
 - **Menu pause** : `ecraser` (clic sur une larve) ; larve 5 : `bruit_demoniaque`, `bruit_fort`, `son_expiration`, `son_angoissant`, `cri_homme_1`, `cri_homme_2`, `cri_homme_puissant` (au hasard).
 - **Pas encore utilisés** : `bruit_blanc_1`, `bruit_blanc_2`, `mouche_fort`, `mouche_4`.
 
-Pour changer un son : `scripts/jeu.gd` (salles, transitions, mouches), `scripts/titre.gd`, `scripts/menu_pause.gd`.
+Pour changer un son : `scripts/jeu.gd` (salles, transitions, mouches), `scripts/titre.gd`, `scripts/menu_pause.gd`, `scripts/screamer.gd`.
 
 ## Police — `assets/polices/space_mono/`
 Space Mono (Regular, Bold, Italic, Bold Italic), de Google Fonts, pour tous les textes du jeu.

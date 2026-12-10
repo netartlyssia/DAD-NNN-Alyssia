@@ -24,6 +24,8 @@ var position_pointeur := Vector2(960, 540)
 var manette := false
 ## Le jeu le met à vrai pendant les salles : le point de la manette n'apparaît que là.
 var en_jeu := false
+## Vrai pendant le screamer : la flèche de la souris ne doit pas gâcher le visage.
+var cacher_souris := false
 
 var _point: Node2D
 
@@ -63,7 +65,7 @@ func _process(delta: float) -> void:
 	_point.visible = montrer
 	_point.position = position_pointeur
 	_point.queue_redraw()
-	var mode := Input.MOUSE_MODE_HIDDEN if montrer else Input.MOUSE_MODE_VISIBLE
+	var mode := Input.MOUSE_MODE_HIDDEN if montrer or cacher_souris else Input.MOUSE_MODE_VISIBLE
 	if Input.mouse_mode != mode:
 		Input.mouse_mode = mode
 

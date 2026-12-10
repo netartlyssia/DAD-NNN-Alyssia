@@ -44,6 +44,9 @@ Pas besoin que ce soit propre : c'est un carnet, pas un rapport.
 | 10/12/2026 | Les persos 1, 2 et 3 ouvrent grand la bouche en avalant (pas les 4 et 5) | Comme dans le premier prototype ; ensuite le visage est trop transformé |
 | 10/12/2026 | Bouton « Jouer » en noir, Space Mono fine (Regular) | Plus discret, se fond dans l'image du titre |
 | 10/12/2026 | Jouable à la manette : stick gauche / croix = marcher, stick droit = la main (petit point visible), A / RB / RT = détente, Start = pause, B = reprendre, croix + A dans le menu pause | Pouvoir présenter le jeu à l'examen avec une manette |
+| 11/12/2026 | Menu pause : la larve 3 s'appelle « Myiase » ; une fois cliquée, son nom s'efface et seul le texte reste (pareil pour Crédits) | Le texte prend toute la place |
+| 11/12/2026 | **Screamer de fin** : après la vidéo fin (l'œil suit la mouche), noir, puis le visage surgit avec un cri assourdissant ; il fixe ensuite le joueur 12 s en respirant lourdement, puis retour au titre | Finir sur une vraie peur, qui sort de l'écran |
+| 11/12/2026 | Les pupilles du screamer suivent la personne devant l'écran grâce à la webcam (allumée pendant la vidéo fin) ; sans webcam, elles suivent la souris | Le personnage regarde vraiment le joueur. Godot ne lit pas les webcams sous Windows : on passe par ffmpeg, qui doit être installé sur l'ordi de présentation |
 
 ## Idées pour la suite (à discuter)
 - Placer les sons pas encore utilisés (voir `docs/ressources.md`).
