@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Nouveau projet de jeu"
+config/name="Myiase"
 run/main_scene="res://scenes/jeu_insecte.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [editor]
 

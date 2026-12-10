@@ -1,0 +1,66 @@
+# Où sont rangés les fichiers du jeu
+
+Tous les fichiers ont été renommés en minuscules, sans accents ni espaces
+(Godot et GitHub préfèrent). Le tableau dit quel ancien nom correspond à quoi.
+
+## Images — `assets/images/`
+
+| Dossier | Fichiers | Ancien nom |
+|---|---|---|
+| `decors/` | `salle_1.jpg` … `salle_5.jpg` | `Salle1.jpg` … `Salle5.jpg` |
+| `persos/` | `perso_1.png` … `perso_5.png` | `1.png` … `5.png` |
+| `mouche/` | `mouche_1.png` (ailes levées), `mouche_2.png` (ailes baissées) | `Mouche1.png`, `Mouche2.png` |
+| `menu_pause/` | `fond_pause.jpg` | `Pause.jpg` |
+| | `larve_1_recommencer.png` | `Larve1.png` |
+| | `larve_2_continuer.png` | `Larve2.png` |
+| | `larve_3_en_savoir_plus.png` | `Larve3.png` |
+| | `larve_4_credits.png` | `Larve4.png` |
+| | `larve_5_bruits.png` | `Larve5.png` |
+
+## Vidéos — `assets/videos/`
+
+| Fichier | Ancien nom |
+|---|---|
+| `transition_1.mp4` … `transition_4.mp4` | `_ 1.mp4` … `_ 4.mp4` |
+| `fin.mp4` | `Fin.mp4` |
+| `titre.mp4` (menu animé, 60 s en boucle, sans son) | `Titre.mp4` |
+
+## Sons — `assets/sons/`
+
+| Dossier | Fichier | Ancien nom |
+|---|---|---|
+| `mouches/` | `mouche_1.mp3`, `mouche_2.mp3`, `mouche_3.mp3`, `mouche_4.mp3` | `Mouche-1`, `Mouche2`, `Mouche3`, `Mouche4` |
+| | `mouche_fond.mp3` | `Mouche-fond` |
+| | `mouche_fort.mp3` | `Mouche-fort` |
+| | `mouche_animation_fond.mp3` | `Mouche-animation-fond` |
+| | `mouche_nuee_1.mp3`, `mouche_nuee_2.mp3` | `Mouche-nuée`, `Mouche-nuée2` |
+| | `mouche_ecraser.mp3` | `Mouche-écraser ` |
+| `ambiances/` | `bruit_angoissant_fond.mp3` | `Bruit-angoissant-fond` |
+| | `bruit_blanc_1.mp3` (7 s), `bruit_blanc_2.mp3` (5 min) | `Bruit-blanc`, `Bruit-blanc3` |
+| | `bruit_blanc_croissant.mp3` | `Bruit-blanc-croissant` |
+| | `bruit_demoniaque.mp3` | `Bruit-démoniaque` |
+| | `bruit_fort.mp3` | `Bruit-fort` |
+| | `respiration.mp3` | `Respiration` |
+| | `son_angoissant.mp3` | `Song-angoissant2` |
+| | `son_expiration.mp3` | `Song-expiration` |
+| `corps/` | `bruit_bouche_1.mp3`, `_2`, `_3` | `Bruit-bouche`, `Bruit-bouche2`, `Bruit-bouche3` |
+| | `ecraser.mp3` | `Écraser ` |
+| | `os_1.mp3` (9 s), `os_2.mp3` (2,5 s) | `Os`, `Os-1` |
+| | `craquement.mp3` | `Bruit-craquèlement` |
+| | `bruit_peau.mp3` | `Bruit-peau` |
+| | `douleur_bizarre.mp3` | `Douleur-bizzare` |
+| `cris/` | `cri_1.mp3` | `Cri-1` |
+| | `cri_femme.mp3` | `Cri-femme` |
+| | `cri_homme_1.mp3`, `cri_homme_2.mp3` | `Cri-homme`, `Cri-homme2` |
+| | `cri_homme_puissant.mp3` | `Cri-homme-puissant` |
+| | `cri_horrifie.mp3` | `Cri-horrifié` |
+| | `gemissement_femme.mp3` | `Gémissement-femme` |
+
+## Police — `assets/polices/barlow_condensed/`
+Barlow Condensed (Regular, Italic, Medium, SemiBold, Bold), pour les textes du menu pause.
+Licence libre OFL : `licence_OFL.txt` doit rester à côté.
+
+## Le journal de bord — `docs/journal/`
+Les anciens dessins, croquis, références et la vidéo `preview_v0.1.mp4`.
+Ils ne servent plus au jeu, mais le README (journal de bord) les affiche.
+Godot les ignore (fichier `.gdignore`).

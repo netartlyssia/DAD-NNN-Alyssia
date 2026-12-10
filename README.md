@@ -122,36 +122,36 @@ Aujourd’hui j’ai chercher un style en faisant des test, et j’ai trouver un
 Disnovation article a vivre
 
 
-![croquis](assets/images/personnage/perso_tpose_fond_blanc.jpg)
+![croquis](docs/journal/personnage/perso_tpose_fond_blanc.jpg)
 
-![croquis](assets/images/personnage/perso_dans_la_salle.jpg)
+![croquis](docs/journal/personnage/perso_dans_la_salle.jpg)
 
-![croquis](assets/images/personnage/portrait_etapes.jpg)
+![croquis](docs/journal/personnage/portrait_etapes.jpg)
 
-![croquis](assets/images/personnage/portrait_noir_levres_irisees.jpg)
+![croquis](docs/journal/personnage/portrait_noir_levres_irisees.jpg)
 
-![croquis](assets/images/personnage/portrait_peint.jpg)
+![croquis](docs/journal/personnage/portrait_peint.jpg)
 
-![croquis](assets/images/personnage/portrait_sombre.jpg)
+![croquis](docs/journal/personnage/portrait_sombre.jpg)
 
-![croquis](assets/images/decors/salle_1_meuble.png)
+![croquis](docs/journal/decors/salle_1_meuble.png)
 
-![croquis](assets/images/decors/salle_2_tunnel_sombre.jpg)
+![croquis](docs/journal/decors/salle_2_tunnel_sombre.jpg)
 
-![croquis](assets/images/decors/salle_3_tunnel_rouge.jpg)
+![croquis](docs/journal/decors/salle_3_tunnel_rouge.jpg)
 
-![croquis](assets/images/decors/salle_4_tunnel_pale.jpg)
+![croquis](docs/journal/decors/salle_4_tunnel_pale.jpg)
 
-![croquis](assets/images/recherches/croquis_chambre.jpg)
+![croquis](docs/journal/recherches/croquis_chambre.jpg)
 
-![croquis](assets/images/recherches/croquis_corps.jpg)
+![croquis](docs/journal/recherches/croquis_corps.jpg)
 
-![croquis](assets/images/recherches/croquis_mouche.jpg)
+![croquis](docs/journal/recherches/croquis_mouche.jpg)
 
-![croquis](assets/images/recherches/croquis_perso_et_visages_insecte.jpg)
+![croquis](docs/journal/recherches/croquis_perso_et_visages_insecte.jpg)
 
-![croquis](assets/images/recherches/croquis_visages.jpg)
+![croquis](docs/journal/recherches/croquis_visages.jpg)
 
-![croquis](assets/images/recherches/storyboard_concept.jpg)
+![croquis](docs/journal/recherches/storyboard_concept.jpg)
 
-![croquis](assets/images/references/planche_references_visages.jpg)
+![croquis](docs/journal/references/planche_references_visages.jpg)
