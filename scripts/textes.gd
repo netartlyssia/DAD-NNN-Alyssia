@@ -1,34 +1,24 @@
 extends RefCounted
-## Les textes du menu pause (larve 3 "En savoir plus" et larve 4 "Crédits").
+## Les textes du menu pause (larve 3 "Myiase" et larve 4 "Crédits").
 ## Tu peux les modifier librement ici : garde juste les guillemets """ au début et à la fin.
 
-const EN_SAVOIR_PLUS := """MYIASE
+const MYIASE := """La Myiase… Une infestation causée par des larves de mouches qui se développent dans les tissus d’un organisme vivant. Certaines espèces pondent leurs œufs dans les plaies ou les cavités corporelles. Après éclosion, les larves se nourrissent et grandissent aux dépens de leur hôte.
+La mouche passe par quatre phases. L’œuf, la larve, la pupe et l’adulte. Une fois mature, elle se reproduit et le cycle recommence…
 
-Une myiase, c'est quand des larves de mouches se développent dans un corps vivant.
+La mouche est historiquement associée à la mort, à la maladie, à la décomposition et à la corruption.
 
-Tu incarnes une jeune fille enfermée dans un corps qui ressemble à un appartement… ou à un organe.
-Pour avancer, il faut manger des mouches.
-À chaque salle, ton corps change un peu plus, jusqu'à devenir ce que tu avales.
+Elle possède des récepteurs gustatifs sur ses pattes, ses yeux sont composés de milliers de facettes et certaines de ses larves sont utilisées en médecine pour nettoyer les plaies…. Fascinant, n’est ce pas ? Leur développement permet aussi d’estimer le temps écoulé depuis un décès.
 
-Commandes — clavier et souris
-Q / D ou flèches : marcher
-Souris : la main
-Clic : détendre le bras
-Échap : pause
+La mouche participe à la décomposition des organismes et au recyclage de la matière organique. Elle se nourrit de ce qui meurt et contribue à nourrir ce qui vivra. On dit respect à la mouche pour ça."""
 
-Commandes — manette
-Stick gauche ou croix : marcher
-Stick droit : la main
-A, RB ou RT : détendre le bras
-Start : pause    B : reprendre"""
+const CREDITS := """Création & Direction artistique : Alyssia Makhloufi
 
-const CREDITS := """CRÉDITS
+Logiciels & Ressources utilisées
 
-Un jeu d'Alyssia
-Nouvelles Narrations Numériques — 2026-2027
-
-Dessins, décors, animations : Alyssia
-Sons : banque de sons libres de droits
-
-Moteur : Godot 4.7
-Police : Space Mono (licence SIL OFL)"""
+Procreate
+Procreate Dreams
+Claude
+Pixabay
+Reaper
+Godot 4.7
+Police : Space Mono"""

@@ -18,7 +18,7 @@ const LARVES := [
 	{"image": "res://assets/images/menu_pause/larve_1_recommencer.png", "position": Vector2(1626, 1220), "nom": "Recommencer"},
 	# La larve 2 était dessinée au même endroit que la larve 1 : on l'a mise dans le trou du centre.
 	{"image": "res://assets/images/menu_pause/larve_2_continuer.png", "position": Vector2(1675, 1010), "nom": "Continuer"},
-	{"image": "res://assets/images/menu_pause/larve_3_en_savoir_plus.png", "position": Vector2(1836, 1380), "nom": "En savoir plus"},
+	{"image": "res://assets/images/menu_pause/larve_3_en_savoir_plus.png", "position": Vector2(1836, 1380), "nom": "Myiase"},
 	{"image": "res://assets/images/menu_pause/larve_4_credits.png", "position": Vector2(1768, 837), "nom": "Crédits"},
 	{"image": "res://assets/images/menu_pause/larve_5_bruits.png", "position": Vector2(1337, 1074), "nom": "…"},
 ]
@@ -44,6 +44,7 @@ var autorise := true
 var _racine: Control
 var _texte: Label
 var _survol: Label
+var _affichee := -1  # larve dont le texte est affiché : son nom ne s'affiche plus au survol
 var _son_larve: AudioStreamPlayer
 var _son_bizarre: AudioStreamPlayer
 var _larves: Array[TextureButton] = []
@@ -71,6 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func ouvrir() -> void:
 	_texte.text = ""
 	_survol.text = ""
+	_affichee = -1
 	_racine.visible = true
 	get_tree().paused = true
 	if Pointeur.manette:
@@ -133,12 +135,12 @@ func _construire() -> void:
 
 	# À droite : le nom de la larve survolée, puis le texte.
 	_survol = _label(POLICE_TITRE, 30, Color(0.85, 0.8, 0.76, 0.85))
-	_survol.position = Vector2(1240, 170)
+	_survol.position = Vector2(1240, 90)
 	_survol.size = Vector2(640, 60)
 	_racine.add_child(_survol)
-	_texte = _label(POLICE, 21, Color(0.86, 0.82, 0.78))
-	_texte.position = Vector2(1240, 240)
-	_texte.size = Vector2(640, 800)
+	_texte = _label(POLICE, 19, Color(0.86, 0.82, 0.78))
+	_texte.position = Vector2(1240, 160)
+	_texte.size = Vector2(640, 890)
 	_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_racine.add_child(_texte)
 
@@ -171,7 +173,7 @@ func _label(police: Font, taille: int, couleur: Color) -> Label:
 func _survoler(i: int, dedans: bool) -> void:
 	var bouton := _larves[i]
 	bouton.modulate = Color(1.25, 1.2, 1.15) if dedans else Color.WHITE
-	if dedans:
+	if dedans and i != _affichee:
 		_survol.text = LARVES[i]["nom"]
 	elif _survol.text == LARVES[i]["nom"]:
 		_survol.text = ""
@@ -183,6 +185,10 @@ func _cliquer(i: int) -> void:
 		if _larves[i].is_hovered():
 			_survoler(i, true)
 	_tortiller(_larves[i])
+	if i == 2 or i == 3:
+		# Le texte s'affiche : le nom de la larve disparaît.
+		_affichee = i
+		_survol.text = ""
 	_son_larve.pitch_scale = randf_range(0.85, 1.15)
 	_son_larve.play()
 	match i:
@@ -195,7 +201,7 @@ func _cliquer(i: int) -> void:
 			await get_tree().create_timer(0.35, true).timeout
 			fermer()
 		2:
-			_texte.text = Textes.EN_SAVOIR_PLUS
+			_texte.text = Textes.MYIASE
 		3:
 			_texte.text = Textes.CREDITS
 		4:
