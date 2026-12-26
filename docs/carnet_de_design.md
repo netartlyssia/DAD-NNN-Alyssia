@@ -32,7 +32,6 @@ Pas besoin que ce soit propre : c'est un carnet, pas un rapport.
 | 02/12/2026 | 4 salles : chambre → tunnel sombre → tunnel rouge → tunnel pâle, de plus en plus étroites | Du mi-appartement au mi-organe, comme dans le storyboard |
 | 02/12/2026 | Mutation progressive : peau verdâtre, yeux noirs, antennes, bras plus longs, perso plus petit | Le corps qui change, sans prévenir |
 | 02/12/2026 | Une photo à chaque passage de porte, album à la fin | "Les photos" du storyboard : garder une trace de la transformation |
-
 | 10/12/2026 | **Phase 2** : le jeu s'appelle **Myiase** | Une myiase = des larves de mouches dans un corps vivant |
 | 10/12/2026 | 5 salles (tunnels) et 5 persos dessinés, du perso 1 (la fille) au perso 5 (la mouche) | La transformation est dessinée à la main ; le perso change entre les salles |
 | 10/12/2026 | Chaque perso est découpé automatiquement en pantin par `outils/generer_persos.gd` | Les épaules arrondies permettent une découpe propre ; les persos 2 à 5 ont 4 jambes |

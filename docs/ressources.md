@@ -83,5 +83,6 @@ Licence libre OFL : `licence_OFL.txt` doit rester à côté.
 
 ## Le journal de bord — `docs/journal/`
 Les anciens dessins, croquis, références et la vidéo `preview_v0.1.mp4`.
-Ils ne servent plus au jeu, mais le README (journal de bord) les affiche.
+Ils ne servent plus au jeu, mais la fiche pédagogique (journal de bord) les affiche.
+Les étapes du personnage sont dans `transformation/`, les essais du titre dans `titre/`, les captures du jeu dans `captures/`, le plan et les photos de l'accrochage dans `installation/`.
 Godot les ignore (fichier `.gdignore`).
